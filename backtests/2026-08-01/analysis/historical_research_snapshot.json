@@ -1,0 +1,31 @@
+{
+  "snapshot_id": "pit-20260801-analysis-v1",
+  "status": "HISTORICAL_SIMULATION_RESEARCH_ONLY",
+  "contract_status": "V1_2_NOT_QA_PASSED",
+  "cutoff_time": "2026-08-01T23:59:59+08:00",
+  "market_data_as_of": "2026-07-31T15:00:00+08:00",
+  "created_at": "2026-08-05T00:00:00-05:00",
+  "source_packet_id": "pit-collection-20260801-v1",
+  "source_quality_status": "PARTIAL_COVERAGE",
+  "point_in_time_passed_records": 5,
+  "missing_domains": 13,
+  "hard_gate": {
+    "passed": false,
+    "reason_codes": ["MISSING_A_SHARE_OHLCV", "MISSING_SECURITY_UNIVERSE", "MISSING_CANDIDATE_EVIDENCE", "MISSING_TRADABILITY_DATA", "MISSING_CORPORATE_ACTIONS", "MISSING_CAPITAL_FLOW_PROXIES"],
+    "decision": "NO_SECURITY_LEVEL_SCORING"
+  },
+  "market_scenarios": [
+    {"horizon":"NEXT_TRADING_DAY","claim_type":"INFERENCE","direction":"MIXED_UNDETERMINED","confidence":18,"basis":["ev-001","ev-002","ev-003"],"positive_case":"US large-cap and technology risk appetite was positive; a secondary-source liquidity-support indication existed.","counter_case":["US small caps lagged while Treasury yields rose.","No cutoff-safe A-share close, breadth, turnover or industry-strength data was available."],"invalidation":"Any verified pre-open information not present in the frozen packet, or failure of the secondary policy indications."},
+    {"horizon":"5_TRADING_DAYS","claim_type":"INFERENCE","direction":"MIXED_UNDETERMINED","confidence":14,"basis":["ev-001","ev-002","ev-003","ev-004","ev-005"],"positive_case":"Technology and transport-digitalization themes had weak external/policy support proxies.","counter_case":["Policy originals, amounts and security mappings were unverified.","Rates and trade-control signals could offset risk appetite."],"invalidation":"Verified domestic market structure or official policy details materially contradict the weak proxies."},
+    {"horizon":"20_TRADING_DAYS","claim_type":"INFERENCE","direction":"UNDETERMINED","confidence":8,"basis":["ev-003","ev-004","ev-005"],"positive_case":"Potential liquidity and AI-transport policy themes might persist if officially confirmed.","counter_case":["No fundamental, valuation, earnings, unlock or event-calendar snapshot was available.","A single external-market session has little reliable information for a 20-day A-share horizon."],"invalidation":"Any later official confirmation, rejection or quantified policy detail; such later evidence is excluded from this snapshot."}
+  ],
+  "requested_candidates_per_horizon": 20,
+  "eligible_candidates_per_horizon": {"NEXT_TRADING_DAY":0,"5_TRADING_DAYS":0,"20_TRADING_DAYS":0},
+  "shortfall": true,
+  "shortfall_count_per_horizon": 20,
+  "candidates": [],
+  "candidate_omission_reason": "No instrument had sufficient cutoff-safe PIT evidence to support a direction score, independent confidence, benchmark, positive evidence, two counter-evidences, catalyst and invalidation condition.",
+  "disclaimer": "Historical simulation research only; not investment advice and no return is promised.",
+  "append_only": true,
+  "supersedes_snapshot_id": null
+}

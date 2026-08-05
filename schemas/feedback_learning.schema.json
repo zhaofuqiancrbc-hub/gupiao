@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stockscope.local/schemas/feedback_learning.schema.json",
+  "title": "Prediction Feedback Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "feedback_id", "snapshot_id", "instrument_id", "horizon", "prediction_as_of", "label_status", "evaluation_cutoff","frozen_prediction","label_window", "return_definition", "benchmark_id", "outcomes", "execution", "attribution", "review","record_hash","label_code_artifact_hash","supersedes_feedback_id", "created_at"],
+  "properties": {
+    "schema_version": {"const": "1.1.0"}, "feedback_id": {"type": "string"}, "snapshot_id": {"type": "string"}, "instrument_id": {"type": "string"},
+    "horizon": {"enum": ["T+1", "T+5", "T+20", "T+60"]}, "prediction_as_of": {"type": "string", "format": "date-time"},
+    "label_status": {"enum": ["pending", "matured", "censored", "invalid"]}, "evaluation_cutoff": {"type": "string", "format": "date-time"},
+    "return_definition": {
+      "type": "object", "additionalProperties": false,
+      "required": ["calendar_version", "entry_price_type", "exit_price_type", "adjustment_method", "cost_model_version", "tradability_rule_version"],
+      "properties": {"calendar_version": {"type": "string"}, "entry_price_type": {"type": "string"}, "exit_price_type": {"type": "string"}, "adjustment_method": {"type": "string"}, "cost_model_version": {"type": "string"}, "tradability_rule_version": {"type": "string"}}
+    },
+    "benchmark_id": {"type": "string"},
+    "frozen_prediction":{"type":"object","required":["direction_score","confidence_score","p_absolute_up","p_outperform_benchmark","calibration_version","rank","score_bucket"]},
+    "label_window":{"type":"object","required":["start_time","end_time","actual_trading_days","calendar_snapshot_hash","benchmark_version"]},
+    "outcomes": {
+      "type": "object", "additionalProperties": false,
+      "required": ["absolute_return", "benchmark_return", "excess_return", "absolute_up_label", "outperform_label", "max_favorable_excursion", "max_adverse_excursion", "realized_volatility"],
+      "properties": {
+        "absolute_return": {"type": ["number", "null"]}, "benchmark_return": {"type": ["number", "null"]}, "excess_return": {"type": ["number", "null"]},
+        "absolute_up_label": {"type": ["integer", "null"], "minimum": 0, "maximum": 1}, "outperform_label": {"type": ["integer", "null"], "minimum": 0, "maximum": 1},
+        "max_favorable_excursion": {"type": ["number", "null"]}, "max_adverse_excursion": {"type": ["number", "null"]}, "realized_volatility": {"type": ["number", "null"]}
+      }
+    },
+    "execution":{"type":"object","required":["gross_return","net_return","fees","slippage","entry_time","entry_price","exit_time","exit_price","tradability_status","suspension_days","limit_status","t_plus_one_pass","actual_exit_days"]},
+    "censor_reason": {"type": ["string", "null"]},
+    "attribution": {
+      "type": "object", "additionalProperties": false,
+      "required": ["error_class","primary_error_class","secondary_classes","evidence","review_confidence", "regime", "sector_effect", "event_realization", "feature_drift", "calibration_bucket"],
+      "properties": {
+        "error_class": {"enum": ["none", "data_error", "event_interpretation_error", "model_error", "execution_constraint", "random_loss", "pending_review"]},"primary_error_class":{"enum":["data_error","event_interpretation_error","model_error","execution_constraint","random_loss"]},"secondary_classes":{"type":"array"},"evidence":{"type":"array"},"review_confidence":{"type":"number","minimum":0,"maximum":1},
+        "regime": {"type": "string"}, "sector_effect": {"type": ["number", "null"]}, "event_realization": {"type": ["string", "null"]},
+        "feature_drift": {"type": ["number", "null"]}, "calibration_bucket": {"type": ["string", "null"]}
+      }
+    },
+    "review": {
+      "type": "object", "additionalProperties": false,
+      "required": ["review_status", "reviewer", "reviewed_at", "training_eligible", "exclusion_reason", "change_proposal_id"],
+      "properties": {
+        "review_status": {"enum": ["not_reviewed", "approved", "rejected", "needs_investigation"]}, "reviewer": {"type": ["string", "null"]}, "reviewed_at": {"type": ["string", "null"], "format": "date-time"},
+        "training_eligible": {"type": "boolean"}, "exclusion_reason": {"type": ["string", "null"]}, "change_proposal_id": {"type": ["string", "null"]}
+      }
+    },
+    "record_hash":{"type":"string","minLength":16},"label_code_artifact_hash":{"type":"string","minLength":16},"supersedes_feedback_id":{"type":["string","null"]},
+    "source_refs": {"type": "array", "items": {"type": "object","required":["record_id","url","event_time","ingest_time"]}}, "created_at": {"type": "string", "format": "date-time"}
+  }
+}

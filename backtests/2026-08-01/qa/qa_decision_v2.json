@@ -1,0 +1,46 @@
+{
+  "qa_review_id": "qa-pit-20260801-v2",
+  "reviewed_snapshot_id": "pit-20260801-analysis-v2",
+  "superseded_review": "qa-pit-20260801-v1",
+  "decision": "PASS",
+  "scope": "HISTORICAL_SIMULATION_RESEARCH_ONLY",
+  "production_contract_decision": "REJECT_V1_2_NOT_QA_PASSED",
+  "publish_scope": {
+    "allowed": [
+      "empty_candidate_result",
+      "three_horizons_undetermined_scenarios",
+      "eligible_0_requested_20_shortfall_20",
+      "partial_coverage_and_missingness",
+      "hard_gate_failure_and_source_corrections"
+    ],
+    "prohibited": [
+      "production_top20",
+      "security_level_scores_or_recommendations",
+      "calibrated_probability_claims",
+      "return_promises",
+      "use_as_v1_2_baseline_approval"
+    ]
+  },
+  "checks": {
+    "cutoff": "PASS",
+    "post_cutoff_outcome_leakage": "NOT_FOUND",
+    "fact_inference_boundary": "PASS",
+    "unverified_source_quarantine": "PASS",
+    "rejected_source_exclusion": "PASS",
+    "official_source_no_security_mapping_weight_zero": "PASS",
+    "shortfall_consistency": "PASS",
+    "security_mapping": "NOT_APPLICABLE_EMPTY_SET",
+    "adjustment_tradability_hard_gate": "PASS_FAIL_CLOSED",
+    "portfolio_concentration": "NOT_APPLICABLE_EMPTY_SET",
+    "append_only_supersession": "PASS",
+    "snapshot_sha256": "PASS"
+  },
+  "snapshot_sha256": "AF5A82C4F5C9EECE9285D580D5BD4BB43AB1B87135A3CCF0FDD45A00E0799B9A",
+  "limitations": [
+    "Scenario confidence values 10, 6 and 3 are low-confidence research annotations, not calibrated model probabilities.",
+    "The upstream packet is ad-hoc partial input and does not pass the standard intel_packet v1.0.0 contract.",
+    "The PASS applies only to the frozen v2 historical simulation snapshot."
+  ],
+  "qa_confidence": "HIGH",
+  "disclaimer": "Historical simulation research only; not investment advice and no return is promised."
+}

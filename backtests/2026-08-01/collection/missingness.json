@@ -1,0 +1,18 @@
+{
+  "cutoff_time": "2026-08-01T23:59:59+08:00",
+  "fields": [
+    {"domain":"A_SHARE_INDEX_CLOSE","status":"MISSING","detail":"Official or independently timestamped 2026-07-31 closes for SSE Composite, CSI 300, SZSE Component, ChiNext, STAR 50 were not obtained."},
+    {"domain":"A_SHARE_BREADTH","status":"MISSING","detail":"Advancers, decliners, limit-up and limit-down counts not cutoff-verified."},
+    {"domain":"A_SHARE_TURNOVER","status":"MISSING","detail":"Shanghai, Shenzhen and total turnover not cutoff-verified."},
+    {"domain":"SECTOR_CONCEPT_STRENGTH","status":"MISSING","detail":"A later-crawled semiconductor limit-up page was excluded to prevent look-ahead leakage."},
+    {"domain":"PRICE_VOLUME_STATE","status":"MISSING","detail":"No complete licensed OHLCV history available."},
+    {"domain":"EXCHANGE_COMPANY_DISCLOSURES","status":"MISSING","detail":"No reproducible cutoff snapshot of all SSE/SZSE/CNINFO announcements was obtained."},
+    {"domain":"MARGIN_FINANCING","status":"MISSING","detail":"Official two-financing balances as then available not obtained."},
+    {"domain":"STOCK_CONNECT","status":"MISSING","detail":"Northbound proxy not cutoff-verified; post-2024 disclosure conventions also require careful definition."},
+    {"domain":"DRAGON_TIGER_LIST","status":"MISSING","detail":"Official 2026-07-31 list not obtained."},
+    {"domain":"ETF_SHARES_CREATION_REDEMPTION","status":"MISSING","detail":"No licensed cutoff snapshot obtained."},
+    {"domain":"HK_MARKET_CLOSE","status":"MISSING","detail":"No 2026-07-31 cutoff-verifiable close found."},
+    {"domain":"COMMODITY_FX_CLOSE","status":"MISSING","detail":"No complete July 31 oil, gold, copper and CNY set passed verification."},
+    {"domain":"CANDIDATE_STOCK_EVIDENCE","status":"MISSING","detail":"No candidate universe supplied and no complete cutoff-safe per-stock OHLCV/fundamental/event dataset available; no candidates fabricated."}
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stockscope.local/schemas/top20_output.schema.json",
+  "title": "Top20 Candidate Snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "snapshot_id", "as_of_time", "generated_at", "market", "horizon", "benchmark_policy", "model_manifest", "data_manifest", "eligible_count", "requested_count", "shortfall", "candidates", "score_semantics", "portfolio_risk_summary", "disclaimer", "snapshot_hash"],
+  "properties": {
+    "schema_version": {"const": "1.1.0"},
+    "snapshot_id": {"type": "string", "minLength": 1},
+    "supersedes_snapshot_id": {"type": ["string", "null"]},
+    "as_of_time": {"type": "string", "format": "date-time"},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "market": {"type": "string"},
+    "horizon": {"enum": ["1-5d", "5-20d", "20-60d"]},
+    "benchmark_policy": {"type": "string"},
+    "model_manifest": {"$ref": "#/$defs/versionManifest"},
+    "data_manifest": {"$ref": "#/$defs/versionManifest"},
+    "eligible_count": {"type": "integer", "minimum": 0},
+    "requested_count": {"type": "integer", "minimum": 20},
+    "shortfall": {"type": "boolean"},
+    "shortfall_reason": {"type": ["string", "null"]},
+    "candidates": {"type": "array", "maxItems": 20, "items": {"$ref": "#/$defs/candidate"}},
+    "score_semantics": {"type":"object","required":["neutral_point","production_min","production_max","mapping_version"],"properties":{"neutral_point":{"const":50},"production_min":{"const":5},"production_max":{"const":95},"mapping_version":{"type":"string"}}},
+    "portfolio_risk_summary": {"type":"object","required":["industry_concentration","style_concentration","crowding","liquidity_capacity","unlock_reduction","regulatory_financial","systemic_risk"]},
+    "disclaimer": {"const":"本输出仅供研究，不构成投资建议，不承诺或保证任何收益。"},
+    "snapshot_hash": {"type": "string", "minLength": 16}
+  },
+  "$defs": {
+    "versionManifest": {
+      "type": "object", "additionalProperties": false,
+      "required": ["version","code_commit","code_artifact_hash","file_hash","config_version","calendar_version","security_master_version","universe_version","feature_version","adjustment_version","cost_model_version","tradability_rule_version","random_seed","manifest_hash"], "properties": {"version": {"type": "string"}, "code_commit": {"type": ["string", "null"]},"code_artifact_hash":{"type":"string","minLength":16},"file_hash":{"type":"string","minLength":16}, "config_version": {"type": "string"},"calendar_version":{"type":"string"},"security_master_version":{"type":"string"},"universe_version":{"type":"string"},"feature_version":{"type":"string"},"adjustment_version":{"type":"string"},"cost_model_version":{"type":"string"},"tradability_rule_version":{"type":"string"},"random_seed":{"type":"integer"},"manifest_hash":{"type":"string","minLength":16}}
+    },
+    "sourceRef": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_id","record_id","packet_id","upstream_schema_version","url","source_level","event_time","publish_time","available_time","ingest_time","statement_class","quality_flag","license_status","data_definition","confidence"],
+      "properties": {
+        "source_id": {"type": "string"},"record_id":{"type":"string"},"packet_id":{"type":"string"},"upstream_schema_version":{"type":"string"}, "url": {"type": "string", "format": "uri"},"source_level":{"enum":["L1","L2","L3","L4"]},
+        "event_time": {"type":"string", "format": "date-time"},"publish_time":{"type":["string","null"],"format":"date-time"},"available_time":{"type":"string","format":"date-time"}, "ingest_time": {"type": "string", "format": "date-time"},"statement_class":{"enum":["FACT","PRELIMINARY_TAG"]},"quality_flag":{"type":"array","minItems":1,"items":{"type":"string"}},"license_status":{"enum":["ALLOWED","RESTRICTED","UNKNOWN"]},
+        "data_definition": {"type": "string"}, "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["evidence_id", "claim_type", "text", "feature_refs", "source_refs", "confidence"],
+      "properties": {
+        "evidence_id": {"type": "string"}, "claim_type": {"enum": ["fact", "inference", "model_result"]}, "text": {"type": "string"},
+        "feature_refs": {"type": "array", "items": {"type": "string"}}, "source_refs": {"type": "array", "items": {"$ref": "#/$defs/sourceRef"}},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "freshness": {
+      "type": "object", "additionalProperties": false,
+      "required": ["price", "fund_flow_proxy", "news_event", "fundamental"],
+      "properties": {"price": {"type": "string", "format": "date-time"}, "fund_flow_proxy": {"type": ["string", "null"], "format": "date-time"}, "news_event": {"type": ["string", "null"], "format": "date-time"}, "fundamental": {"type": ["string", "null"], "format": "date-time"}}
+    },
+    "candidate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["instrument_id", "symbol","exchange","currency","timezone", "rank", "rank_change", "direction_score", "confidence_score", "p_absolute_up", "p_outperform_benchmark", "benchmark_id", "subscores", "risk_penalty", "positive_evidence", "counter_evidence", "catalysts", "invalidation_conditions", "freshness", "data_quality_score", "hard_filter_pass","hard_filter_checks","risk_items","model_applicability","direction_model_version","absolute_calibration_version","relative_calibration_version","confidence_method_version", "model_version"],
+      "properties": {
+        "instrument_id": {"type": "string"}, "symbol": {"type": "string"}, "rank": {"type": "integer", "minimum": 1}, "rank_change": {"type": ["integer", "null"]},
+        "direction_score": {"type": "number", "minimum": 5, "maximum": 95}, "confidence_score": {"type": "number", "minimum": 0, "maximum": 100},
+        "p_absolute_up": {"type": "number", "minimum": 0, "maximum": 1}, "p_outperform_benchmark": {"type": "number", "minimum": 0, "maximum": 1}, "benchmark_id": {"type": "string"},
+        "subscores": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0, "maximum": 100}}, "risk_penalty": {"type": "number", "minimum": 0, "maximum": 40},
+        "positive_evidence": {"type": "array", "maxItems": 5, "items": {"$ref": "#/$defs/evidence"}}, "counter_evidence": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/evidence"}}, "evidence_gap_reason": {"type": ["string", "null"]},
+        "catalysts": {"type": "array", "items": {"$ref": "#/$defs/evidence"}}, "invalidation_conditions": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+        "freshness": {"$ref": "#/$defs/freshness"}, "data_quality_score": {"type": "number", "minimum": 0, "maximum": 100},
+        "exchange":{"type":"string"},"currency":{"type":"string"},"timezone":{"type":"string"},
+        "hard_filter_pass": {"const": true},"hard_filter_checks":{"type":"array","minItems":8,"items":{"type":"object","required":["check_id","rule_version","checked_at","pass","evidence_refs"]}},"risk_items":{"type":"array"},"model_applicability":{"type":"object","required":["in_scope","reason"]},"direction_model_version":{"type":"string"},"absolute_calibration_version":{"type":"string"},"relative_calibration_version":{"type":"string"},"confidence_method_version":{"type":"string"}, "model_version": {"type": "string"}
+      }
+    }
+  }
+}

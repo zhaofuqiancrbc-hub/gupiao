@@ -1,0 +1,14 @@
+{
+  "snapshot_id": "pit-20260801-analysis-v1",
+  "immutable_policy": "append_only; corrections require a new snapshot_id and supersedes_snapshot_id",
+  "hash_algorithm": "SHA-256",
+  "snapshot_file": "historical_research_snapshot.json",
+  "snapshot_sha256": "5587C31CAA191F05F52F75A833A0E3D2CED80FFE742E00D24196E7116D786DD6",
+  "source_manifest_sha256": "C35B0F9596FB095BD6DAB56FD5C282C633D6C6A04A98E2D8EEEAF6B52BD8E5F4",
+  "source_evidence_sha256": "5E0007B8E048D5FD8688AF1AC7A946CFDFECE820DA26A040BB258C76B08B44E0",
+  "cutoff_time": "2026-08-01T23:59:59+08:00",
+  "post_cutoff_information_used": false,
+  "candidate_count": 0,
+  "shortfall": true,
+  "contract_status": "V1_2_NOT_QA_PASSED"
+}
