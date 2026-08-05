@@ -1,0 +1,27 @@
+{
+  "snapshot_id":"pit-20260801-analysis-v2",
+  "supersedes_snapshot_id":"pit-20260801-analysis-v1",
+  "status":"HISTORICAL_SIMULATION_RESEARCH_ONLY",
+  "contract_status":"V1_2_NOT_QA_PASSED",
+  "cutoff_time":"2026-08-01T23:59:59+08:00",
+  "source_contract_status":"AD_HOC_PARTIAL_INPUT_ONLY",
+  "corrections":[
+    {"record_id":"ev-002","action":"SPLIT_FACT_FROM_INFERENCE","scoring_weight":0,"reason":"AI/cloud read-through is inference, not raw fact."},
+    {"record_id":"ev-003","action":"QUARANTINE","scoring_weight":0,"reason":"No auditable direct PBOC URL in the frozen upstream record."},
+    {"record_id":"ev-004","action":"OFFICIAL_SOURCE_AVAILABLE_NO_SECURITY_MAPPING","scoring_weight":0,"source_url":"https://www.mofcom.gov.cn/zcfb/blgg/gg/2026/art/2026/art_452eed7fd22c431fbd3d7a8b9fad6d93.html","reason":"Official trade-control fact is verifiable, but no cutoff-safe A-share supply-chain mapping exists."},
+    {"record_id":"ev-005","action":"REJECT","scoring_weight":0,"reason":"Available materials do not support the specific two-department 2026-07-24 claim."}
+  ],
+  "market_scenarios":[
+    {"horizon":"NEXT_TRADING_DAY","claim_type":"INFERENCE","direction":"UNDETERMINED","confidence":10,"eligible_basis":["ev-001","ev-002:market_fact_only"],"positive_evidence":["US large-cap indices rose on 2026-07-31."],"counter_evidence":["Russell 2000 fell, so risk appetite was not broad.","Treasury yields rose and no cutoff-safe A-share market-structure data exists."],"catalyst":"None verified at A-share security level.","invalidation":"Any missing cutoff-safe domestic market input would require a new snapshot."},
+    {"horizon":"5_TRADING_DAYS","claim_type":"INFERENCE","direction":"UNDETERMINED","confidence":6,"eligible_basis":["ev-001","ev-002:market_fact_only","ev-004:official_fact_no_mapping"],"positive_evidence":["External large-cap risk appetite was positive in one session."],"counter_evidence":["One foreign session has weak five-day A-share predictive content.","No domestic OHLCV, breadth, funds, disclosures or security mapping passed the gate."],"catalyst":"None verified at A-share security level.","invalidation":"Receipt of any complete PIT domestic dataset requires rerun."},
+    {"horizon":"20_TRADING_DAYS","claim_type":"INFERENCE","direction":"UNDETERMINED","confidence":3,"eligible_basis":[],"positive_evidence":[],"counter_evidence":["No PIT fundamental, valuation or event-calendar dataset exists.","No market-regime or security-level dataset exists."],"catalyst":"None verified.","invalidation":"Any valid medium-horizon feature input requires a new snapshot."}
+  ],
+  "requested_candidates_per_horizon":20,
+  "eligible_candidates_per_horizon":{"NEXT_TRADING_DAY":0,"5_TRADING_DAYS":0,"20_TRADING_DAYS":0},
+  "shortfall":true,
+  "shortfall_count_per_horizon":20,
+  "candidates":[],
+  "hard_gate":{"passed":false,"decision":"NO_SECURITY_LEVEL_SCORING","reason":"A-share OHLCV, adjustment, tradability, funds, disclosures, fundamentals and candidate evidence are missing."},
+  "append_only":true,
+  "disclaimer":"Historical simulation research only; not investment advice and no return is promised."
+}

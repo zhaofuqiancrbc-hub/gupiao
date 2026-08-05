@@ -1,0 +1,20 @@
+{
+  "packet_id": "pit-collection-20260801-v1",
+  "schema_version": "1.0.0",
+  "simulation_type": "STRICT_POINT_IN_TIME",
+  "cutoff_time": "2026-08-01T23:59:59+08:00",
+  "market_data_as_of": "2026-07-31T15:00:00+08:00",
+  "prediction_horizons": ["NEXT_A_SHARE_TRADING_DAY", "5_TRADING_DAYS", "20_TRADING_DAYS"],
+  "ingest_time": "2026-08-04T23:28:46-05:00",
+  "collector_role": "information_collection_agent",
+  "record_counts": {"passed": 5, "post_cutoff_excluded": 2, "missing_domains": 13},
+  "quality_status": "PARTIAL_COVERAGE",
+  "point_in_time_policy": "Only evidence with demonstrable available_time no later than cutoff is eligible. Search snippets and pages crawled after cutoff are not sufficient proof of availability.",
+  "limitations": [
+    "No licensed historical market-data API was available in this task.",
+    "Search indexing did not expose cutoff-verifiable official 2026-07-31 A-share closing tables or complete capital-flow tables.",
+    "No candidate list was supplied; candidate-level evidence was therefore not fabricated.",
+    "The packet is suitable as an auditable partial upstream input, not as a complete scoring input."
+  ],
+  "investment_disclaimer": "Research data only; not investment advice and no return is promised."
+}

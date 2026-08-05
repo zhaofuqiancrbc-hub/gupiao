@@ -1,0 +1,12 @@
+{
+  "snapshot_id":"pit-20260801-analysis-v2",
+  "supersedes_snapshot_id":"pit-20260801-analysis-v1",
+  "hash_algorithm":"SHA-256",
+  "canonicalization":"raw UTF-8 file bytes for this ad-hoc historical simulation",
+  "snapshot_sha256":"AF5A82C4F5C9EECE9285D580D5BD4BB43AB1B87135A3CCF0FDD45A00E0799B9A",
+  "append_only":true,
+  "post_cutoff_market_outcomes_used":false,
+  "candidate_count":0,
+  "shortfall":true,
+  "qa_status":"PENDING"
+}
